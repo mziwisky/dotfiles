@@ -26,5 +26,11 @@ require("lazy").setup({
     notify = false, -- don't do the annoying notification (i have a statusline item)
     frequency = 259200, -- check once every 3 days
   },
+  -- added the following to fix a memory leak which no longer exists since enabling ui2 -- now the
+  -- multi-line messages spewed by this flaky watcher are just a little annoying, but don't bring my
+  -- computer to its knees.  i guess if it gets too annoying, uncomment.
+  -- -- the watcher sporadically fails to find lua/plugins/ in long-lived sessions and reports every
+  -- -- file deleted, then added, reloading the whole spec each time. `:Lazy reload` by hand instead.
+  -- change_detection = { enabled = false },
 })
 

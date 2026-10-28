@@ -64,3 +64,11 @@ vim.opt.smartcase = true
 -- 0.25s (not 4s) to fire CursorHold autocommands. I have one to do LSP-aware highlighting of
 -- matching references to the symbol under my cursor.
 vim.opt.updatetime = 250
+
+-- Experimental message/cmdline UI that never blocks on "Press ENTER" -- long messages expand the
+-- cmdline area until the next keypress instead. The legacy prompt is a memory leak in a forgotten
+-- tmux pane: it can sit for weeks while lualine's ~60fps refresh timer keeps queueing vim.schedule
+-- callbacks the blocked main loop never drains (~1 GB/day). If ui2 is ever dropped, fall back to
+-- `vim.opt.messagesopt = "wait:10000,history:500,progress:c"` to auto-dismiss the prompt after 30
+-- seconds and thereby keep it from blocking.
+require("vim._core.ui2").enable()
