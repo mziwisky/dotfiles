@@ -41,6 +41,7 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
   silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
 endif
 
+
 " Run PlugInstall if there are missing plugins
 autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
   \| PlugInstall --sync | source $MYVIMRC
@@ -62,6 +63,7 @@ Plug 'tpope/vim-endwise' " auto-insert `end` in ruby and other langs
 Plug 'tpope/vim-surround' " smart edits for things that 'surround' like parens and HTML tags
 Plug 'tpope/vim-repeat' " allow `.` repeating of vim-surround commands
 Plug 'neoclide/coc.nvim', {'branch': 'release'} " autocompletion/full-on language server support
+Plug 'christoomey/vim-tmux-navigator' " seamless navigation between vim panes and tmux panes
 
 " Languages
 Plug 'vim-ruby/vim-ruby'
@@ -79,8 +81,9 @@ Plug 'hashivim/vim-terraform'
 Plug 'google/vim-jsonnet'
 Plug 'pantharshit00/vim-prisma'
 
-Plug 'altercation/vim-colors-solarized'
-Plug 'vim-airline/vim-airline-themes'
+" Plug 'altercation/vim-colors-solarized'
+Plug 'catppuccin/vim', { 'as': 'catppuccin' }
+" Plug 'vim-airline/vim-airline-themes'
 call plug#end()
 
 " NOTE: to uninstall a plugin, remove it above, restart vim, and do `:PlugClean`
@@ -186,14 +189,8 @@ set guioptions-=r
 
 
 " ## Theme
-
-set background=dark
-let g:airline_theme='base16'
-if !has("gui_running")
-  let g:solarized_termtrans=1
-  let g:solarized_termcolors=256
-endif
-colorscheme solarized
+set termguicolors
+let g:airline_theme='catppuccin_mocha'
 
 
 " ## Indentation and Tabs
@@ -329,6 +326,10 @@ nnoremap <C-J> <C-W><C-J>
 nnoremap <C-K> <C-W><C-K>
 nnoremap <C-L> <C-W><C-L>
 nnoremap <C-H> <C-W><C-H>
+
+" quick splits
+nnoremap <Leader>s :sp<CR>
+nnoremap <Leader>v :vsp<CR>
 
 " MORE NATURAL SPLIT OPENING
 " Open new split panes to right and bottom, which feels more natural than
