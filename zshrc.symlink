@@ -114,6 +114,7 @@ alias pyserv='python3 -m http.server 8000'
 alias b64='base64'
 alias kc='kubectl'
 alias vim='nvim'
+alias lg='lazygit'
 
 # git cherry-pick to main (it's actually a rebase, but this alias is so
 # ingrained into my muscle memory that i'm keeping the name)
