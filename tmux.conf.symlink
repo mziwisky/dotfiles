@@ -44,6 +44,13 @@ set -g mouse on
 # Allow programs inside tmux (Neovim specifically) to set clipboard contents
 set -s set-clipboard on
 
+# Allow escape sequences to pass through to outer terminal (so notification bells can propagate out)
+set -g allow-passthrough on
+
+# Monitor bells and forward them from all panes (even background ones)
+set -g monitor-bell on
+set -g bell-action any
+
 # Make `y` in copy mode yank to system clipboard
 bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
 
@@ -185,6 +192,116 @@ set -g @plugin 'christoomey/vim-tmux-navigator'
 set -g @smooth-scroll-normal "1"
 # Enable on mouse wheel scroll (but it's la
 set -g @smooth-scroll-mouse "true"
+
+
+# # ── Pane Move Mode ────────────────────────────────────────────
+# # I had claude write me a plugin/script, this is part of it
+# #
+# # prefix + x  → grab the active pane (amber highlight)
+# # h/j/k/l     → swap with neighbor
+# # n/p         → move to next/prev window (as a horizontal split)
+# # t           → break into its own new window
+# # Enter / Esc → drop (exit mode)
+# #
+# # NOTE: prefix + x (lowercase) is kill-pane by default.
+# #       This overrides it.
+#
+# bind-key x run-shell "~/.tmux/scripts/pane-move.sh enter"
+#
+# # Directional swap (stays in mode)
+# bind-key -T pane-move h run-shell "~/.tmux/scripts/pane-move.sh swap L"
+# bind-key -T pane-move j run-shell "~/.tmux/scripts/pane-move.sh swap D"
+# bind-key -T pane-move k run-shell "~/.tmux/scripts/pane-move.sh swap U"
+# bind-key -T pane-move l run-shell "~/.tmux/scripts/pane-move.sh swap R"
+#
+# # Cross-window moves (stays in mode)
+# bind-key -T pane-move n run-shell "~/.tmux/scripts/pane-move.sh next"
+# bind-key -T pane-move p run-shell "~/.tmux/scripts/pane-move.sh prev"
+#
+# # Break to new window (exits mode)
+# bind-key -T pane-move t run-shell "~/.tmux/scripts/pane-move.sh break"
+#
+# # Drop / exit
+# bind-key -T pane-move Enter  run-shell "~/.tmux/scripts/pane-move.sh exit"
+# bind-key -T pane-move Escape run-shell "~/.tmux/scripts/pane-move.sh exit"
+# bind-key -T pane-move q      run-shell "~/.tmux/scripts/pane-move.sh exit"
+
+
+
+# # ── Pane Move Mode (v2: cut-and-paste) ───────────────────────
+# #
+# # prefix + x  → cut the active pane (it disappears; a target is highlighted)
+# # h/j/k/l     → place LEFT / BELOW / ABOVE / RIGHT of highlighted target
+# # Tab / S-Tab  → cycle the target highlight between remaining panes
+# # n/p         → hop to next/prev window (pick a target there)
+# # t           → drop the pane into its own new window
+# # Enter       → quick-drop (place to the right of target)
+# # Escape      → cancel and restore the original layout
+#
+# # Enter grab mode
+# bind-key x run-shell "~/.tmux/scripts/pane-move-v2.sh enter"
+#
+# # Place in direction (exits mode)
+# bind-key -T pane-move h run-shell "~/.tmux/scripts/pane-move-v2.sh place h"
+# bind-key -T pane-move j run-shell "~/.tmux/scripts/pane-move-v2.sh place j"
+# bind-key -T pane-move k run-shell "~/.tmux/scripts/pane-move-v2.sh place k"
+# bind-key -T pane-move l run-shell "~/.tmux/scripts/pane-move-v2.sh place l"
+#
+# # Cycle insertion target (stays in mode)
+# bind-key -T pane-move Tab   run-shell "~/.tmux/scripts/pane-move-v2.sh navigate"
+# bind-key -T pane-move BTab  run-shell "~/.tmux/scripts/pane-move-v2.sh navigate-prev"
+#
+# # Cross-window (stays in mode)
+# bind-key -T pane-move n run-shell "~/.tmux/scripts/pane-move-v2.sh next-win"
+# bind-key -T pane-move p run-shell "~/.tmux/scripts/pane-move-v2.sh prev-win"
+#
+# # Break to own window (exits mode)
+# bind-key -T pane-move t run-shell "~/.tmux/scripts/pane-move-v2.sh break"
+#
+# # Quick-drop / cancel (exit mode)
+# bind-key -T pane-move Enter  run-shell "~/.tmux/scripts/pane-move-v2.sh quick-drop"
+# bind-key -T pane-move Escape run-shell "~/.tmux/scripts/pane-move-v2.sh cancel"
+# bind-key -T pane-move q      run-shell "~/.tmux/scripts/pane-move-v2.sh cancel"
+
+
+
+# ── Pane Move Mode (v3: hjkl navigate, HJKL place) ──────────
+#
+# prefix + x  → cut the active pane (it disappears; a target is highlighted)
+# h/j/k/l     → move the green target highlight between remaining panes
+# H/J/K/L     → place the cut pane LEFT/BELOW/ABOVE/RIGHT of the target
+# n/p         → hop to next/prev window (pick a target there)
+# t           → drop the pane into its own new window
+# Enter       → quick-drop (place to the right of target)
+# Escape      → cancel and restore the original layout
+
+# Enter grab mode
+bind-key x run-shell "~/.tmux/scripts/pane-move-v3.sh enter"
+
+# Navigate target highlight (stays in mode)
+bind-key -T pane-move h run-shell "~/.tmux/scripts/pane-move-v3.sh nav L"
+bind-key -T pane-move j run-shell "~/.tmux/scripts/pane-move-v3.sh nav D"
+bind-key -T pane-move k run-shell "~/.tmux/scripts/pane-move-v3.sh nav U"
+bind-key -T pane-move l run-shell "~/.tmux/scripts/pane-move-v3.sh nav R"
+
+# Place in direction (exits mode)
+bind-key -T pane-move H run-shell "~/.tmux/scripts/pane-move-v3.sh place h"
+bind-key -T pane-move J run-shell "~/.tmux/scripts/pane-move-v3.sh place j"
+bind-key -T pane-move K run-shell "~/.tmux/scripts/pane-move-v3.sh place k"
+bind-key -T pane-move L run-shell "~/.tmux/scripts/pane-move-v3.sh place l"
+
+# Cross-window (stays in mode)
+bind-key -T pane-move n run-shell "~/.tmux/scripts/pane-move-v3.sh next-win"
+bind-key -T pane-move p run-shell "~/.tmux/scripts/pane-move-v3.sh prev-win"
+
+# Break to own window (exits mode)
+bind-key -T pane-move t run-shell "~/.tmux/scripts/pane-move-v3.sh break"
+
+# Quick-drop / cancel (exit mode)
+bind-key -T pane-move Enter  run-shell "~/.tmux/scripts/pane-move-v3.sh quick-drop"
+bind-key -T pane-move Escape run-shell "~/.tmux/scripts/pane-move-v3.sh cancel"
+bind-key -T pane-move q      run-shell "~/.tmux/scripts/pane-move-v3.sh cancel"
+
 
 
 # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
