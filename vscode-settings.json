@@ -64,5 +64,7 @@
   "git.openRepositoryInParentFolders": "always",
   "github.copilot.enable": {
     "*": false
-  }
+  },
+  "git.blame.editorDecoration.enabled": true,
+  "workbench.colorTheme": "Catppuccin Mocha"
 }
