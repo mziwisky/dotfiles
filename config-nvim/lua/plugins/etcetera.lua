@@ -5,6 +5,7 @@ local ibl_highlight = {
 }
 return {
   -- seamless navigation between vim and tmux panes
+  -- TODO: am i done with tmux?  can i delete this now?
   {
     "christoomey/vim-tmux-navigator",
     cmd = {

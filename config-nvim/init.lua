@@ -31,4 +31,5 @@ require("config.lazy")
 vim.cmd.colorscheme "catppuccin-mocha"
 require("config.commands")
 require("config.keymaps")
+require("config.rex")
 require("config.ftplugin")

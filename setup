@@ -9,6 +9,7 @@ dry_run = (ARGV & ['--dry', '--dry-run']).size > 0
 specials = {
   'vscode-settings.json' => './Library/Application\ Support/Code/User/settings.json',
   'config-nvim' => './.config/nvim',
+  'config-rex' => './.config/rex',
   'tmux-scripts' => './.tmux/scripts',
 }
 
